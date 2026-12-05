@@ -1,0 +1,35 @@
+name: Mod request or submission
+description: Ask for a mod, or get one listed in the index.
+labels: [mods]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is this a request or a submission?
+      options:
+        - Request: I would like a mod like this
+        - Submission: here is my mod for the index
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What the mod does
+      description: For a submission, this is the summary line players will read. One sentence, no marketing.
+    validations:
+      required: true
+
+  - type: input
+    id: download
+    attributes:
+      label: Download URL
+      description: For a submission, a release asset ending in .tfm.
+      placeholder: https://github.com/you/your-mod/releases/download/v1.0.0/your-mod.tfm
+
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the .tfm
+      description: toastie build prints it. For submissions only.
+      placeholder: 64 hex characters

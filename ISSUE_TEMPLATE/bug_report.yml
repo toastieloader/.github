@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Toastie, the CLI or a first-party mod is wrong.
+labels: [bug]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is it about?
+      options:
+        - The loader (game does not start, mods screen)
+        - A first-party mod
+        - The CLI
+        - The site or the mod list
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown on the mod page, or by toastie.exe --version.
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead. Paste the exact text the window showed.
+    validations:
+      required: true
+
+  - type: input
+    id: mods
+    attributes:
+      label: Mods installed
+      description: The .tfm files in mods\, and whether the problem happens with only one of them.
+      placeholder: lights-out.tfm, loaf-locator.tfm
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: The game starts normally when launched from Steam
+        - label: I closed the game before starting Toastie
